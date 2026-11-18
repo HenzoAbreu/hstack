@@ -6,7 +6,7 @@ description: Use when the user says "sol loop".
 # sol-loop
 
 This is a workflow for making your code changes more correct before (or
-sometimes after) filing a pull request. tl;dr - use OpenAI's GPT 6.1 Sol, on
+sometimes after) filing a pull request. tl;dr - use OpenAI's GPT 6.2 Sol, on
 medium effort and fast mode, unless explicitly asked to use another effort or
 mode, to review your code in a loop.
 
@@ -46,7 +46,7 @@ missing or pre-failing checks in the brief.
 
 ## 2. Start Sol
 
-In T3, call `orchestrator_capabilities`. Pick the latest Sol unless the user
+In T3, call `orchestrator_capabilities`. Pick GPT 6.2 Sol unless the user
 named a version. Do not hardcode an ID. Record provider, model, and effort
 only if exposed. Use `delegate_task` every round (`role: "review"`,
 `mode: "async"`). Save `taskId`. New `clientRequestId` per round.
