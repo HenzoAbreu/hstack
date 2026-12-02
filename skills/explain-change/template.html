@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Feature name]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* explain-change template. Replace every [placeholder]; delete sections that do not apply.
+   Colours: red and amber mark the two rows of the scenario grid, blue = API, green = written. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6470,#9aa4b2);--rule:light-dark(#e3e6ea,#262c35);--soft:light-dark(#f4f6f8,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--grey:light-dark(#2b3138,#c7ced8);--redsoft:light-dark(#fde8e7,#3a1513);--ambersoft:light-dark(#fff3d1,#3a2e0a);--new:light-dark(#dcf5e8,#0f3324);--newink:light-dark(#05683b,#6fe0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.alt{background:var(--soft)}
+h1{font-weight:800;font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+h3{font-weight:800;font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--mute);max-width:60ch}
+.sub{color:var(--mute);margin-bottom:24px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;background:var(--soft);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.alt code{background:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+.vn{font:600 14px "JetBrains Mono",monospace;white-space:nowrap}
+/* scenario grid */
+.rule1{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}
+.rule1 span{font-weight:800;padding:8px 14px;border-radius:10px;background:var(--soft)}
+.grid{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:10px}
+.gh,.rh{font-weight:800;font-size:15px;padding:6px 4px}
+.gh{align-self:end}.rh{align-self:center}
+.gh small,.rh small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.cell{border-radius:14px;padding:16px;border:2px solid var(--c);background:var(--cs)}
+.cell .vn{display:block;font-size:16px;margin-bottom:6px}
+.cell p{margin:0;font-size:15px}
+.cell .pct{float:right;font-weight:800;font-size:13px;color:var(--mute)}
+.none{margin-top:10px;border:2px dashed var(--rule);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.never{margin-top:16px;border-left:4px solid var(--red);padding:6px 0 6px 14px;font-weight:600;max-width:70ch}
+/* flowchart */
+.row,.down{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) minmax(0,1fr)}
+.row{align-items:center}
+.row>.node{grid-column:2}
+.node{border:2px solid var(--ink);border-radius:12px;padding:12px 16px;text-align:center;font-weight:800;font-size:17px;background:var(--bg);line-height:1.25}
+.node small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:3px}
+.node.api{background:var(--blue);border-color:var(--blue);color:#fff;font-family:"JetBrains Mono",monospace;font-size:15px}
+.node.q{border-style:dashed}
+.exit{grid-column:3;display:flex;align-items:center;gap:10px}
+.exit::before{content:"";flex:0 0 36px;height:3px;background:var(--grey)}
+.exit .lbl{font-weight:800;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--rule);white-space:nowrap}
+.exit .box{border-radius:10px;padding:8px 12px;font-weight:600;font-size:15px;border:2px solid var(--c);background:var(--bg)}
+.down{height:38px}
+.down div{grid-column:2;position:relative;display:flex;justify-content:center}
+.down div::before{content:"";width:3px;height:100%;background:var(--grey)}
+.down div::after{content:"";position:absolute;bottom:0;border:7px solid transparent;border-top:9px solid var(--grey);border-bottom:0}
+.down span{position:absolute;left:calc(50% + 12px);top:8px;font-weight:800;font-size:13px}
+/* route cards */
+.rcard{border:1px solid var(--rule);border-radius:14px;background:var(--bg);padding:22px;margin-top:18px}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.verb{font:600 13px "JetBrains Mono",monospace;color:#fff;background:var(--blue);padding:3px 9px;border-radius:6px}
+.verb.chg{background:var(--amber);color:#111}
+.path{font:600 clamp(16px,2vw,20px) "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.badge{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;border:1.5px solid currentColor}
+.rgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;margin-top:12px}
+.when{list-style:none;padding:0;margin:0}
+.when li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--rule)}
+.when li b{flex:0 0 auto;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--soft)}
+.fields{display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--rule);margin:0}
+.fields dt,.fields dd{margin:0;padding:8px 0;border-bottom:1px solid var(--rule)}
+.fields dt{font:600 13.5px "JetBrains Mono",monospace;padding-right:18px}
+.fields dd{color:var(--mute);font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--soft);border:1.5px solid var(--rule)}
+.pill.hl{background:var(--ambersoft);border-color:var(--amber)}
+/* database */
+.schema{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:18px}
+.tcard{border:1px solid var(--rule);border-radius:14px;background:var(--bg);overflow:hidden}
+.tcard header{padding:14px 18px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tcard header b{font:600 15px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;color:#fff;background:var(--green)}
+.tag.ex{background:var(--grey);color:var(--bg)}
+.tcard td code{background:transparent;padding:0}
+.pad{padding:14px 18px}
+.pad p{font-size:15px;margin:0 0 12px}
+.default{border-left:4px solid var(--blue);padding:4px 0 4px 14px;font-weight:600}
+.steps{margin-top:30px;display:grid;gap:16px}
+.step{border:1px solid var(--rule);border-radius:14px;background:var(--bg);overflow:hidden}
+.step header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px}
+.step .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800}
+.say{font-size:17px;line-height:1.5}
+.say .ep{font:600 13px "JetBrains Mono",monospace;padding:2px 7px;border-radius:6px;background:var(--blue);color:#fff;white-space:nowrap}
+.diff td{font:13.5px "JetBrains Mono",monospace;padding:9px 12px}
+.diff td:first-child{font-family:Figtree,system-ui,sans-serif;font-size:14px;color:var(--mute)}
+.diff .old{color:var(--mute);text-decoration:line-through}
+.diff .newv{background:var(--new);color:var(--newink);font-weight:600}
+.diff tr:last-child td{border-bottom:0}
+.quiet{padding:0 18px 16px 64px;color:var(--mute);font-size:15px}
+.warn{border:2px solid var(--amber);border-radius:12px;padding:16px 18px;margin-top:26px}
+/* check list and lifecycle */
+.gate{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;margin-top:20px}
+.vline{list-style:none;margin:0;padding:0}
+.vline li{position:relative;padding:0 0 18px 44px}
+.vline li::before{content:"";position:absolute;left:12px;top:6px;bottom:-6px;width:8px;background:var(--c,var(--grey))}
+.vline li:last-child::before{display:none}
+.vline li::after{content:"";position:absolute;left:3px;top:0;width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--c,var(--grey))}
+.vline li.end::after{background:var(--c)}
+.vline b{display:block;line-height:1.3}
+.vline .ok{display:inline-block;font-size:13px;margin-top:3px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--newink);font-weight:600}
+.vline .ok.no{background:color-mix(in srgb,var(--red) 14%,transparent);color:light-dark(#b0150f,#ff7a74)}
+.vline span.d{display:block;font-size:14px;color:var(--mute);line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.chips code{font-size:12.5px}
+.note{border-left:4px solid var(--blue);padding:6px 0 6px 14px;margin:14px 0}
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:22px}
+.flow h3{display:flex;align-items:center;gap:10px}
+.flow h3 i{width:22px;height:22px;border-radius:50%;background:var(--c);flex:none}
+@media(max-width:900px){.schema,.gate,.rgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid .corner{display:none}.rh{grid-column:1/-1;padding-top:10px}.row,.down{grid-template-columns:minmax(0,1fr)}.row>.node,.down div{grid-column:1}.exit{grid-column:1;justify-content:center;padding-top:8px}.exit::before{display:none}.quiet{padding-left:18px}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.gh{display:none}.cell .vn::after{content:attr(data-l);display:block;font:400 13px Figtree,sans-serif;color:var(--mute)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}.diff td{font-size:12.5px;padding:7px 6px}}
+</style>
+</head>
+<body>
+
+<!-- 1. Title and scenarios -->
+<section class="band">
+<div class="wrap">
+<h1>[Feature: what it decides or changes]</h1>
+<p class="lead">[One line: the two choices this change combines, or what it does.]</p>
+<div class="rule1"><span>[Each user lands in exactly 1 scenario]</span><span>[The scenario never changes]</span></div>
+<div class="grid">
+ <div class="corner"></div>
+ <div class="gh">[Column choice A]<small>[what it means]</small></div>
+ <div class="gh">[Column choice B]<small>[what it means]</small></div>
+ <div class="rh">[Row choice 1]<small>[what it means]</small></div>
+ <div class="cell" style="--c:var(--red);--cs:var(--redsoft)"><span class="pct">[25%]</span><span class="vn" data-l="[column A]">[value_1a]</span><p>[What this user experiences, one sentence.]</p></div>
+ <div class="cell" style="--c:var(--red);--cs:var(--redsoft)"><span class="pct">[25%]</span><span class="vn" data-l="[column B]">[value_1b]</span><p>[What this user experiences.]</p></div>
+ <div class="rh">[Row choice 2]<small>[what it means]</small></div>
+ <div class="cell" style="--c:var(--amber);--cs:var(--ambersoft)"><span class="pct">[25%]</span><span class="vn" data-l="[column A]">[value_2a]</span><p>[What this user experiences.]</p></div>
+ <div class="cell" style="--c:var(--amber);--cs:var(--ambersoft)"><span class="pct">[25%]</span><span class="vn" data-l="[column B]">[value_2b]</span><p>[What this user experiences.]</p></div>
+</div>
+<div class="none"><span class="vn">[null]</span><b>[Default / outside]</b><span style="color:var(--mute)">[Who gets it and what they see.]</span></div>
+<p class="never">[The name joins the two choices. A user never has two values at once.]</p>
+</div>
+</section>
+
+<!-- 2. How a user gets there -->
+<section class="band alt">
+<div class="wrap">
+<h2>[How a user gets a scenario]</h2>
+<p class="sub">[When this happens.]</p>
+<div class="row"><div class="node">[User action]</div></div>
+<div class="down"><div></div></div>
+<div class="row"><div class="node api">[GET /path]</div></div>
+<div class="down"><div></div></div>
+<div class="row"><div class="node q">[Decision?]</div><div class="exit"><span class="lbl">[yes]</span><span class="box" style="--c:var(--blue)">[Outcome]</span></div></div>
+<div class="down"><div><span>[no]</span></div></div>
+<div class="row"><div class="node q">[Decision?]<small>[criteria]</small></div><div class="exit"><span class="lbl">[no]</span><span class="box" style="--c:var(--grey)">[Outcome]</span></div></div>
+<div class="down"><div><span>[yes]</span></div></div>
+<div class="row"><div class="node" style="border-color:var(--green)">[Final step]</div></div>
+</div>
+</section>
+
+<!-- 3. Routes -->
+<section class="band">
+<div class="wrap">
+<h2>[Routes]</h2>
+<p class="sub">[N new routes. N changed routes; say if the response shape stayed the same.]</p>
+<div class="rcard">
+ <div class="rhead"><span class="verb">[GET]</span><span class="path">[/new/path]</span><span class="badge" style="color:var(--green)">[new]</span></div>
+ <div class="rgrid">
+  <ul class="when">
+   <li><b>[First call]</b><span>[What happens.]</span></li>
+   <li><b>[Later]</b><span>[What happens.]</span></li>
+   <li><b>[Auth]</b><span>[Required or not.]</span></li>
+  </ul>
+  <dl class="fields">
+   <dt>[field]</dt><dd>[meaning, listing every possible value]</dd>
+   <dt>[field]</dt><dd>[meaning]</dd>
+  </dl>
+ </div>
+</div>
+<div class="rcard">
+ <div class="rhead"><span class="verb chg">[GET]</span><span class="path">[/changed/path]</span><span class="badge" style="color:light-dark(#9a6b00,var(--amber))">[changed]</span></div>
+ <p style="color:var(--mute)">[What it is and what changed.]</p>
+ <div class="scroll"><table>
+  <tr><th>[Scenario]</th><th>[Result]</th></tr>
+  <tr><td class="vn">[value_1a]</td><td><div class="pills"><span class="pill">[item]</span><span class="pill hl">[new item]</span></div></td></tr>
+  <tr><td class="vn">[value_1b]</td><td><div class="pills"><span class="pill">[item]</span></div></td></tr>
+ </table></div>
+</div>
+</div>
+</section>
+
+<!-- 4. Database -->
+<section class="band alt">
+<div class="wrap">
+<h2>[Database]</h2>
+<p class="sub">[N new tables, N new columns. Connection and access layer.]</p>
+<div class="schema">
+ <div class="tcard">
+  <header><span class="tag">[new table]</span><b>[table_name]</b></header>
+  <div class="scroll"><table>
+   <tr><th>Column</th><th>Type</th><th>Default</th><th>Nullable</th></tr>
+   <tr><td><code>[column]</code></td><td>[type · key · FK]</td><td>[—]</td><td>[no]</td></tr>
+   <tr><td><code>[column]</code></td><td>[type]</td><td>[null]</td><td>[yes]</td></tr>
+  </table></div>
+  <div class="pad"><div class="default">[What the default state means, e.g. no row = outside.]</div></div>
+ </div>
+ <div class="tcard">
+  <header><span class="tag ex">[existing]</span><b>[what starts being written]</b></header>
+  <div class="pad"><p><code>[table.column]</code><br>[default and when it is written]</p></div>
+ </div>
+</div>
+<h3 style="margin-top:40px">[Step by step: a user in value_2b]</h3>
+<div class="steps">
+ <div class="step">
+  <header><span class="n">1</span><div class="say">[User does X] → app calls <span class="ep">[GET /path]</span> → backend writes:</div></header>
+  <div class="scroll"><table class="diff">
+   <tr><th>Table</th><th>Column</th><th>Before</th><th>After</th></tr>
+   <tr><td>[table]</td><td>[column]</td><td class="old">[old]</td><td class="newv">[new]</td></tr>
+  </table></div>
+ </div>
+ <div class="step">
+  <header><span class="n">2</span><div class="say">[User does Y] → app calls <span class="ep">[GET /path]</span> → backend only reads.</div></header>
+  <div class="quiet">[Nothing changes. What it reads and why the request passes or fails.]</div>
+ </div>
+</div>
+<p style="margin-top:16px;color:var(--mute)">[How the other scenarios differ, one line.]</p>
+<div class="warn"><h3>[Before merge]</h3><p style="margin:0">[Dependencies and order. Anything fake that must not reach production.]</p></div>
+</div>
+</section>
+
+<!-- 5. Where it is enforced -->
+<section class="band">
+<div class="wrap">
+<h2>[Where it is enforced]</h2>
+<p>[Which middleware, guard or job, and where it runs.]</p>
+<div class="gate">
+ <ol class="vline">
+  <li style="--c:var(--blue)"><b>[Check?]</b><span class="ok">[yes: passes]</span></li>
+  <li style="--c:var(--blue)"><b>[Check?]</b><span class="ok">[no: passes]</span></li>
+  <li class="end" style="--c:var(--red)"><b>[Otherwise: outcome]</b><span class="ok no">[error code]</span></li>
+ </ol>
+ <div>
+  <h3>[Exempt]</h3>
+  <div class="chips"><code>[/path]</code><code>[/path]</code></div>
+  <p class="note">[Is the result stored or recomputed? What that means.]</p>
+ </div>
+</div>
+</div>
+</section>
+
+<!-- 6. Lifecycle -->
+<section class="band alt">
+<div class="wrap">
+<h2>[Later moments]</h2>
+<div class="flows">
+ <div class="flow"><h3><i style="--c:var(--amber)"></i>[Moment]</h3>
+  <ol class="vline">
+   <li style="--c:var(--amber)"><b>[What happens]</b></li>
+   <li class="end" style="--c:var(--amber)"><b>[Result]</b><span class="d">[one line]</span></li>
+  </ol></div>
+ <div class="flow"><h3><i style="--c:var(--grey)"></i>[Rollback or kill switch]</h3>
+  <ol class="vline">
+   <li class="end" style="--c:var(--grey)"><b>[What turns it off]</b><span class="d">[effect]</span></li>
+  </ol></div>
+</div>
+</div>
+</section>
+
+</body>
+</html>

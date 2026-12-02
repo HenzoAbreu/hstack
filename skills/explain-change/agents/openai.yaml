@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain Change"
+  short_description: "Explain a change or feature as one visual HTML page"
+  default_prompt: "Use $explain-change to explain this change visually."

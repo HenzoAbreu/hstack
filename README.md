@@ -19,6 +19,7 @@ not.
 | `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. |
 | `promote-pr` | "promote this PR" | Cherry-picks a PR onto a fresh branch from `main`, or another branch you name, and opens a PR. |
 | `release-pr` | "release these PRs" | Bundles several PRs into one release PR with a changelog, closes the old ones, then runs tests. |
+| `explain-change` | "explain this change" | Explains a change or feature as one visual HTML page: scenarios, flow, routes, schema, and data step by step. |
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
 
 Some skills call others. Install the ones they need too:
